@@ -15,3 +15,18 @@ searchInput.addEventListener("input", function () {
         }
     });
 });
+
+function filterVideos(category) {
+    const videos = document.querySelectorAll(".video");
+
+    videos.forEach(function(video) {
+        const videoCategory = video.dataset.category;
+
+        if (category === "all" || videoCategory === category) {
+            video.style.display = "block";
+        } else {
+            video.style.display = "none";
+        }
+    });
+}
+
